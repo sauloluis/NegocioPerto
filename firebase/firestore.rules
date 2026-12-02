@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /shops/{shop} {
+      allow read: if true;
+      // Troque os e-mails pelos e-mails reais de cada dono (cadastrados em Authentication)
+      allow write: if request.auth != null && (
+        (shop == 's1' && request.auth.token.email == 'dono-padaria-mais-que-pao@email.com') ||
+        (shop == 's2' && request.auth.token.email == 'dono-comercial-coelho@email.com') ||
+        (shop == 's3' && request.auth.token.email == 'dono-isabella@email.com') ||
+        (shop == 's4' && request.auth.token.email == 'dono-maninho@email.com') ||
+        (shop == 's5' && request.auth.token.email == 'dono-cloves@email.com') ||
+        (shop == 's6' && request.auth.token.email == 'dono-grillos@email.com'));
+    }
+  }
+}
