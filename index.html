@@ -63,7 +63,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 import{getFirestore,collection,onSnapshot,doc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 // COLE AQUI a configuração do seu app web do Firebase
-const firebaseConfig={apiKey:"AIzaSyDurSxUKofbO45hhK9tnBlAwa3p_dtFeVM",authDomain:"negocio-perto.firebaseapp.com",projectId:"negocio-perto",appId:"1:603830582905:web:bf13466d0df7f38b869ea8"};
+const firebaseConfig={apiKey:"COLE_AQUI",authDomain:"COLE_AQUI",projectId:"COLE_AQUI",appId:"COLE_AQUI"};
 try{const app=initializeApp(firebaseConfig),db=getFirestore(app),au=getAuth(app);
 window.initDB({sub:cb=>onSnapshot(collection(db,"shops"),s=>cb(s.docs.map(d=>[d.id,d.data().menu])),()=>{}),login:(e,p)=>signInWithEmailAndPassword(au,e,p),save:(id,menu)=>setDoc(doc(db,"shops",id),{menu})})}catch(e){}
 </script>
